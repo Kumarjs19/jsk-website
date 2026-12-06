@@ -383,7 +383,7 @@ footer b{color:#fff;font-family:Archivo,sans-serif;font-size:17px}
       <h2>Tell us about the tools you run</h2>
       <p class="lede" style="margin-top:18px">If your shop uses PCD or diamond tools, we would like to hear which ones wear fastest and how you handle them today. Tool suppliers, partners and engineers who want to build with us are welcome too.</p>
       <div class="info">
-        <div><b>Email</b><span>hello@jskt.in</span></div>
+        <div><b>Email</b><span>info@jskt.in</span></div>
         <div><b>Location</b><span>Bengaluru, Karnataka, India</span></div>
         <div><b>Website</b><span>jskt.in</span></div>
       </div>
@@ -432,11 +432,11 @@ footer b{color:#fff;font-family:Archivo,sans-serif;font-size:17px}
   const live=/(^|\.)jskt\.in$|pages\.dev$/.test(location.hostname);
   f.addEventListener('submit',e=>{
     e.preventDefault();
-    if(!live){m.textContent='This is a preview, so the message was not sent. On the live site this opens an email to hello@jskt.in.';return}
+    if(!live){m.textContent='This is a preview, so the message was not sent. On the live site this opens an email to info@jskt.in.';return}
     const d=new FormData(f);
     const body=`Name: ${d.get('name')}\nEmail: ${d.get('email')}\nCompany: ${d.get('organisation')}\nI am a: ${d.get('type')}\n\n${d.get('message')}`;
-    location.href='mailto:hello@jskt.in?subject='+encodeURIComponent('Enquiry from '+d.get('name'))+'&body='+encodeURIComponent(body);
-    m.textContent='Your email app should open with the message ready to send. If it does not, write to hello@jskt.in.';
+    location.href='mailto:info@jskt.in?subject='+encodeURIComponent('Enquiry from '+d.get('name'))+'&body='+encodeURIComponent(body);
+    m.textContent='Your email app should open with the message ready to send. If it does not, write to info@jskt.in.';
   });
 }
 </script>
