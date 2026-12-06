@@ -430,13 +430,19 @@ footer b{color:#fff;font-family:Archivo,sans-serif;font-size:17px}
   addEventListener('hashchange',show);show();
   const f=document.getElementById('cf'),m=document.getElementById('msg'),b=document.getElementById('cf-send');
   const live=/(^|\.)jskt\.in$|pages\.dev$/.test(location.hostname);
+  const KEY='fb6b6271-f367-42c6-bca5-2fcbd71057b3';
+  const mailto=d=>'mailto:info@jskt.in?subject='+encodeURIComponent('Enquiry from '+d.get('name'))+'&body='+encodeURIComponent(`Name: ${d.get('name')}\nEmail: ${d.get('email')}\nCompany: ${d.get('organisation')}\nI am a: ${d.get('type')}\n\n${d.get('message')}`);
   f.addEventListener('submit',e=>{
     e.preventDefault();
-    if(!live){m.textContent='This is a preview, so the message was not sent. On the live site this opens an email to info@jskt.in.';return}
+    if(!live){m.textContent='This is a preview, so the message was not sent. On the live site it goes straight to info@jskt.in.';return}
     const d=new FormData(f);
-    const body=`Name: ${d.get('name')}\nEmail: ${d.get('email')}\nCompany: ${d.get('organisation')}\nI am a: ${d.get('type')}\n\n${d.get('message')}`;
-    location.href='mailto:info@jskt.in?subject='+encodeURIComponent('Enquiry from '+d.get('name'))+'&body='+encodeURIComponent(body);
-    m.textContent='Your email app should open with the message ready to send. If it does not, write to info@jskt.in.';
+    const payload={access_key:KEY,subject:'Website enquiry from '+d.get('name'),from_name:'jskt.in website',name:d.get('name'),email:d.get('email'),company:d.get('organisation'),type:d.get('type'),message:d.get('message')};
+    b.disabled=true;b.textContent='Sending…';m.textContent='';
+    fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(payload)})
+      .then(x=>x.json())
+      .then(j=>{if(!j.success)throw 0;f.reset();m.textContent='Thank you. Your message has been sent and we will reply within two working days.'})
+      .catch(()=>{m.innerHTML='';const a=document.createElement('a');a.href=mailto(d);a.textContent='email it to info@jskt.in instead';m.append('We could not send your message. Please ',a,'.')})
+      .finally(()=>{b.disabled=false;b.textContent='Send message'});
   });
 }
 </script>
