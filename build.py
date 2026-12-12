@@ -183,9 +183,9 @@ def layout(path, title, desc, body, schema=None, h1_dark=True, noindex=False, og
 <title>{escape(title)}</title>
 <meta name="description" content="{escape(desc)}">
 <meta name="robots" content="{robots}">
-<meta name="theme-color" content="#0b1220">
+<meta name="theme-color" content="#ffffff">
 <link rel="canonical" href="{canonical}">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/img/icon-512.png" type="image/png" sizes="512x512">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:type" content="website">
@@ -210,7 +210,7 @@ def layout(path, title, desc, body, schema=None, h1_dark=True, noindex=False, og
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href="/" aria-label="JSK Technologies home"><img src="/assets/img/logo-on-dark.svg" alt="JSK Technologies" width="97" height="40"></a>
+    <a class="brand" href="/" aria-label="JSK Technologies home"><img src="/assets/img/logo.png" alt="JSK Technologies" width="229" height="132"></a>
     <nav class="nav" id="site-nav" aria-label="Main">
         {nav_html(path)}
     </nav>
@@ -227,7 +227,7 @@ def layout(path, title, desc, body, schema=None, h1_dark=True, noindex=False, og
   <div class="wrap">
     <div class="footer-grid">
       <div class="footer-brand">
-        <img src="/assets/img/logo-on-dark.svg" alt="JSK Technologies" width="97" height="40">
+        <img src="/assets/img/logo.png" alt="JSK Technologies" width="229" height="132">
         <p>Precision diamond tooling in Bengaluru. Silicon wafer slicing in development.</p>
       </div>
       <div>
