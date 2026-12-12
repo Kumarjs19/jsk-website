@@ -1,0 +1,2 @@
+# Deploy this folder to the OLD Cloudflare Pages project (jsk-website.pages.dev) to send every old URL to the new site.
+/*  https://jskt.in/:splat  301

@@ -1,450 +1,174 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>JSK Technologies</title>
-<meta name="description" content="JSK Technologies is a Bengaluru precision diamond tooling and reconditioning company: PCD cutting tools, retipping and regrinding, with a roadmap into diamond grinding tools and semiconductor consumables.">
-<meta property="og:title" content="JSK Technologies | Precision diamond tooling, Bengaluru">
-<meta property="og:description" content="PCD cutting tools, retipping and regrinding for machining shops. Built in Bengaluru.">
+<title>JSK Technologies | PCD Tool Regrinding &amp; Retipping in Bengaluru</title>
+<meta name="description" content="JSK Technologies retips and regrinds PCD cutting tools in Bengaluru, with an inspection report for every tool. Silicon wafer slicing in development.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#0b1220">
+<link rel="canonical" href="https://jskt.in/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://jskt.in">
-<link rel="canonical" href="https://jskt.in">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-/* VOICE  international industrial-tool maker: clean, exact, quietly confident
-   IDEA   a premium tool catalogue: white pages, machined-steel illustration, orange as the brand mark
-   PICTURE light hero scene of a diamond wheel regrinding a PCD-tipped tool; a wafer drawing on the roadmap page
-   COLOUR white ground, graphite ink, steel grey support, JSK orange accent, pale steel panels
-   TYPE   Archivo 800 display + Inter text
-   LAYOUT tabbed pages under one header; home = hero + overview tiles; each tab one focused page */
-:root{color-scheme:light;--bg:#ffffff;--pale:#f2f4f7;--pale2:#e7ebf0;--line:#dde2e8;--ink:#141a21;--soft:#4a5563;--dim:#6b7684;--steel:#5b6b7c;--or:#ee6f16;--ord:#c9580a;--dark:#141a21}
-*{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:90px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Archivo,Inter,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
-h2{font-size:clamp(30px,4vw,44px);font-weight:800}
-h3{font-size:20px;font-weight:700}
-p{margin:0}
-a{color:inherit}
-.wrap{max-width:1240px;margin:0 auto}
-.band{padding-block:clamp(48px,6vw,88px);padding-inline:max(5vw,16px)}
-.lede{color:var(--soft);font-size:17px;max-width:62ch}
-.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 64px;align-items:end;margin-bottom:40px}
-.pale{background:var(--pale)}
-/* header + tabs */
-header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-.bar{display:flex;align-items:center;gap:24px;padding:8px max(5vw,16px);max-width:1340px;margin:0 auto}
-.brand{display:flex;align-items:center;text-decoration:none;margin-right:auto}
-.brand img{height:54px;width:auto}
-.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
-.tabs a{flex:none;text-decoration:none;color:var(--soft);font-weight:500;font-size:15px;padding:10px 14px;border-radius:6px;min-height:44px;display:flex;align-items:center}
-.tabs a:hover{color:var(--ink);background:var(--pale)}
-.tabs a[aria-current=page]{color:var(--ink);background:var(--pale);box-shadow:inset 0 -3px 0 var(--or)}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:6px;font-weight:600;font-size:15px;text-decoration:none;border:1px solid transparent;cursor:pointer;font-family:inherit}
-.btn.pri{background:var(--or);color:#fff}
-.btn.pri:hover{background:var(--ord)}
-.btn.sec{border-color:#b9c2cd;color:var(--ink);background:#fff}
-.btn.sec:hover{border-color:var(--ink)}
-a:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--or);outline-offset:2px}
-.view{display:none}
-.view.on{display:block}
-/* hero */
-.hero{position:relative;isolation:isolate;padding:clamp(48px,7vw,96px) max(5vw,16px) clamp(48px,6vw,80px);min-height:620px;display:grid;align-items:center;border-bottom:1px solid var(--line)}
-.art{position:absolute;inset:0;z-index:-1;overflow:hidden}
-.art svg{width:100%;height:100%;display:block}
-.hero .wrap{width:100%}
-.ht{max-width:560px}
-.hero h1{font-size:clamp(40px,5.4vw,70px);font-weight:800}
-.hero .lede{margin-top:22px;font-size:18px}
-.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
-#wheel{transform-origin:1105px 470px;animation:spin 9s linear infinite}
-.spark{animation:flick 1.4s ease-in-out infinite alternate}
-@keyframes spin{to{transform:rotate(360deg)}}
-@keyframes flick{from{opacity:.35}to{opacity:1}}
-@media (prefers-reduced-motion:reduce){#wheel,.spark{animation:none}}
-.status{background:var(--dark);color:#e9edf2;padding:16px max(5vw,16px)}
-.status .wrap{display:flex;gap:8px 24px;flex-wrap:wrap;align-items:center}
-.status strong{font-family:Archivo,sans-serif;color:#ffb37a}
-/* tiles */
-.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.tile{display:block;text-decoration:none;background:#fff;border:1px solid var(--line);border-radius:10px;padding:26px;transition:border-color .2s}
-.tile:hover{border-color:var(--or)}
-.tile p{color:var(--soft);margin-top:10px;font-size:15px}
-.tile span{display:inline-block;margin-top:16px;color:var(--ord);font-weight:600;font-size:15px}
-/* services */
-.svc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:28px;display:grid;grid-template-columns:84px minmax(0,1fr);gap:22px;align-items:start}
-.card svg{width:84px;height:84px}
-.card p{color:var(--soft);margin-top:10px}
-.card ul{margin:14px 0 0;padding-left:18px;color:var(--soft);font-size:15px}
-.tag{display:inline-block;margin-top:14px;font-size:13px;font-weight:600;color:var(--ord)}
-.tag.later{color:var(--dim)}
-.life{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:48px;align-items:center}
-.cyc{display:grid;gap:10px;margin-top:28px}
-.row{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;align-items:center;font-size:15px}
-.row .b{height:34px;border-radius:5px;display:flex;align-items:center;padding:0 12px;font-size:14px;font-weight:600;white-space:nowrap}
-.b1{background:var(--dark);color:#fff}
-.b2{background:var(--steel);color:#fff}
-.b3{background:var(--or);color:#fff}
-.note{color:var(--dim);font-size:14px;margin-top:14px}
-.pts{display:grid;gap:22px}
-.pts div{border-left:3px solid var(--or);padding-left:18px}
-.pts p{color:var(--soft);margin-top:6px}
-/* process */
-.route{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px}
-.route::before{content:"";position:absolute;left:5%;right:5%;top:31px;height:4px;background:linear-gradient(90deg,var(--steel),var(--or));border-radius:2px}
-.stn{position:relative}
-.dot{width:66px;height:66px;border-radius:50%;background:#fff;border:4px solid var(--or);display:grid;place-items:center;font-family:Archivo,sans-serif;font-weight:800;font-size:22px;margin-bottom:18px}
-.stn:first-child .dot{border-color:var(--steel)}
-.stn p{color:var(--soft);font-size:15px;margin-top:8px}
-.qa{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
-.sheet{background:#fff;border:1px solid var(--line);border-radius:8px;padding:26px 28px;font-size:14px;box-shadow:0 18px 40px rgba(20,26,33,.08)}
-.sheet h3{font-size:18px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:2px solid var(--ink);padding-bottom:10px}
-.sheet h3 span{font-family:Inter,sans-serif;font-size:13px;font-weight:500;color:var(--dim)}
-.sheet table{width:100%;border-collapse:collapse;margin-top:12px}
-.sheet td,.sheet th{padding:7px 4px;border-bottom:1px solid var(--line);text-align:left}
-.sheet th{font-weight:600;color:var(--dim);font-size:13px}
-.sheet td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-.ok{color:#0f7a3d;font-weight:600}
-.sheet .foot{margin-top:12px;color:var(--dim);font-size:13px}
-.list{display:grid;gap:18px;margin-top:28px}
-.list div{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px}
-.list svg{width:24px;height:24px;margin-top:2px}
-.list p{color:var(--soft)}
-/* industries */
-.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden}
-.grid3 div{background:#fff;padding:26px}
-.grid3 p{color:var(--soft);font-size:15px;margin-top:8px}
-.grid3 em{font-style:normal;color:var(--ord);font-size:14px;font-weight:600;display:block;margin-top:12px}
-/* roadmap */
-.rm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:56px;align-items:start}
-.wafer{position:relative;aspect-ratio:1;max-width:460px;width:100%;justify-self:center}
-.wafer svg{width:100%;height:100%}
-.road{display:grid;gap:14px}
-.st{display:grid;grid-template-columns:120px minmax(0,1fr);gap:20px;padding:20px 22px;background:#fff;border:1px solid var(--line);border-radius:10px}
-.st.now{border-color:var(--or);box-shadow:inset 4px 0 0 var(--or)}
-.st small{font-size:13px;font-weight:600;color:var(--dim)}
-.st.now small{color:var(--ord)}
-.st p{color:var(--soft);font-size:15px;margin-top:6px}
-/* contact */
-.cgrid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:56px}
-.info{display:grid;gap:18px;margin-top:30px}
-.info b{display:block;font-size:14px;color:var(--dim);font-weight:500}
-.info span{font-size:17px}
-form{background:var(--pale);border:1px solid var(--line);border-radius:10px;padding:28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
-label{display:grid;gap:6px;font-size:14px;color:var(--soft);font-weight:500}
-.full{grid-column:1/-1}
-input,select,textarea{font:16px Inter,sans-serif;color:var(--ink);background:#fff;border:1px solid #c3cbd5;border-radius:6px;padding:11px 12px;min-height:46px;width:100%}
-textarea{min-height:120px;resize:vertical}
-.hp{display:none}
-#msg{grid-column:1/-1;font-size:15px;color:var(--ord);min-height:1em}
-footer{background:var(--dark);color:#aeb7c2;padding:30px max(5vw,16px);font-size:14px}
-footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between;align-items:center}
-footer b{color:#fff;font-family:Archivo,sans-serif;font-size:17px}
-@media (max-width:900px){.head,.life,.qa,.cgrid,.rm{grid-template-columns:minmax(0,1fr)}.svc{grid-template-columns:minmax(0,1fr)}.tiles,.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}.route{grid-template-columns:minmax(0,1fr);gap:0}.route::before{left:31px;right:auto;top:10px;bottom:10px;width:4px;height:auto;background:linear-gradient(180deg,var(--steel),var(--or))}.stn{display:grid;grid-template-columns:66px minmax(0,1fr);gap:18px;padding-bottom:22px}.dot{margin:0}.bar{flex-wrap:wrap;gap:4px 16px}.tabs{order:3;width:100%;margin:0 -8px}.wafer{max-width:340px}}
-@media (max-width:640px){.hero{min-height:0;padding:28px 16px 24px;display:flex;flex-direction:column}.art{position:relative;inset:auto;height:260px;margin:24px -16px 0;order:2}.hero .wrap{order:1}.fade{display:none}.card{grid-template-columns:minmax(0,1fr)}.card svg{width:64px;height:64px}.tiles,.grid3{grid-template-columns:minmax(0,1fr)}.st{grid-template-columns:minmax(0,1fr);gap:4px}form{grid-template-columns:minmax(0,1fr);padding:20px}.row{grid-template-columns:minmax(0,1fr);gap:4px}.bar .btn{display:none}.brand img{height:46px}}
-</style>
+<meta property="og:site_name" content="JSK Technologies">
+<meta property="og:title" content="JSK Technologies | PCD Tool Regrinding &amp; Retipping in Bengaluru">
+<meta property="og:description" content="JSK Technologies retips and regrinds PCD cutting tools in Bengaluru, with an inspection report for every tool. Silicon wafer slicing in development.">
+<meta property="og:url" content="https://jskt.in/">
+<meta property="og:image" content="https://jskt.in/assets/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="JSK Technologies - precision diamond tooling and silicon wafer slicing">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="JSK Technologies | PCD Tool Regrinding &amp; Retipping in Bengaluru">
+<meta name="twitter:description" content="JSK Technologies retips and regrinds PCD cutting tools in Bengaluru, with an inspection report for every tool. Silicon wafer slicing in development.">
+<meta name="twitter:image" content="https://jskt.in/assets/img/og-image.png">
+
+<link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/style.css?v=72684d28">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "@id": "https://jskt.in/#organization", "name": "JSK Technologies", "legalName": "JSK Technologies Pvt Ltd", "url": "https://jskt.in/", "logo": "https://jskt.in/assets/img/icon-512.png", "description": "Precision diamond tooling services (PCD tool regrinding and retipping) in Bengaluru, and a planned silicon wafer slicing facility in Gujarat.", "email": "info@jskt.in", "areaServed": "IN", "sameAs": ["https://www.linkedin.com/company/jskt/"], "address": {"@type": "PostalAddress", "addressLocality": "Bengaluru", "addressRegion": "Karnataka", "addressCountry": "IN"}}</script>
 </head>
 <body>
-<header>
-  <div class="bar">
-    <a class="brand" href="#home" aria-label="JSK Technologies home"><img src="data:image/png;base64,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" alt="JSK Technologies"></a>
-    <nav class="tabs" aria-label="Pages">
-      <a href="#home">Home</a><a href="#services">Services</a><a href="#process">Process &amp; quality</a><a href="#industries">Industries</a><a href="#roadmap">Roadmap</a><a href="#contact">Contact</a>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="JSK Technologies home"><img src="/assets/img/logo-on-dark.svg" alt="JSK Technologies" width="97" height="40"></a>
+    <nav class="nav" id="site-nav" aria-label="Main">
+        <a href="/pcd-regrinding/" class="d-only">PCD tooling</a>
+        <span class="nav-group-label m-only">PCD tooling</span>
+        <a href="/pcd-regrinding/" class="m-only">PCD regrinding</a>
+        <a href="/pcd-retipping/" class="m-only">PCD retipping</a>
+        <a href="/special-pcd-tools/" class="m-only">Special PCD tools</a>
+        <span class="nav-group-label m-only">Company</span>
+        <a href="/wafer-slicing/">Wafer slicing</a>
+        <a href="/industries/">Industries</a>
+        <a href="/process-quality/">Process &amp; quality</a>
+        <a href="/about/">About</a>
     </nav>
-    <a class="btn pri" href="#contact">Send an enquiry</a>
+    <div class="header-actions">
+      <a class="btn btn-primary btn-sm" href="/contact/">Enquire</a>
+      <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    </div>
   </div>
 </header>
+<main id="main" tabindex="-1">
 
-<main>
-<!-- HOME -->
-<div class="view" id="v-home">
 <section class="hero">
-  <div class="art" aria-hidden="true">
-    <svg viewBox="0 0 1600 900" preserveAspectRatio="xMaxYMid slice">
-      <defs>
-        <radialGradient id="glow" cx="78%" cy="50%" r="60%"><stop offset="0" stop-color="#e4e9ef"/><stop offset=".6" stop-color="#f1f4f7"/><stop offset="1" stop-color="#fbfcfd"/></radialGradient>
-        <linearGradient id="fade" x1="0" x2="1"><stop offset="0" stop-color="#fff"/><stop offset=".34" stop-color="#fff" stop-opacity=".93"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/></linearGradient>
-        <pattern id="lat" width="80" height="138.6" patternUnits="userSpaceOnUse"><path d="M0 0L40 69.3L0 138.6M80 0L40 69.3L80 138.6M0 69.3H80" fill="none" stroke="#5b6b7c" stroke-opacity=".08"/></pattern>
-        <linearGradient id="steel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c3ccd6"/><stop offset=".55" stop-color="#7d8b9b"/><stop offset="1" stop-color="#4a5664"/></linearGradient>
-        <linearGradient id="hub" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eef2f6"/><stop offset="1" stop-color="#7f8c9b"/></linearGradient>
-        <linearGradient id="carb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9aa6b3"/><stop offset="1" stop-color="#4b5664"/></linearGradient>
-        <linearGradient id="pcd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#d6ebff"/><stop offset="1" stop-color="#6f8fb0"/></linearGradient>
-        <radialGradient id="hot" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff3d6"/><stop offset=".35" stop-color="#ff9a4a" stop-opacity=".8"/><stop offset="1" stop-color="#ee6f16" stop-opacity="0"/></radialGradient>
-      </defs>
-      <rect width="1600" height="900" fill="url(#glow)"/>
-      <rect width="1600" height="900" fill="url(#lat)"/>
-      <g transform="translate(1440 170) scale(1.2)" opacity=".8">
-        <polygon points="0,-120 95,0 0,140 -95,0" fill="#ffffff" fill-opacity=".5" stroke="#5b6b7c" stroke-opacity=".3"/>
-        <path d="M-95 0H95M0 -120L-35 0L0 140L35 0Z" fill="none" stroke="#5b6b7c" stroke-opacity=".22"/>
-      </g>
-      <rect x="760" y="770" width="860" height="130" fill="#dfe4ea"/>
-      <rect x="760" y="770" width="860" height="5" fill="#c3cbd5"/>
-      <ellipse cx="1300" cy="770" rx="290" ry="18" fill="#141a21" opacity=".12"/>
-      <g transform="translate(1300 470) scale(.86) translate(-1105 -470)"><g id="wheel">
-        <circle cx="1105" cy="470" r="285" fill="url(#steel)"/>
-        <circle cx="1105" cy="470" r="285" fill="none" stroke="#3b4652" stroke-width="34"/>
-        <circle cx="1105" cy="470" r="278" fill="none" stroke="#e8f2ff" stroke-opacity=".6" stroke-width="6" stroke-dasharray="1 5"/>
-        <circle cx="1105" cy="470" r="200" fill="none" stroke="#5d6a79" stroke-width="2"/>
-        <g id="spokes" stroke="#5d6a79" stroke-width="3"></g>
-        <circle cx="1105" cy="470" r="92" fill="url(#hub)"/>
-        <circle cx="1105" cy="470" r="34" fill="#2a323c"/>
-        <rect x="1100" y="190" width="10" height="34" fill="#ee6f16"/>
-      </g></g>
-      <path transform="translate(1300 470) scale(.86) translate(-1105 -470)" d="M880 300A285 285 0 0 1 1230 212" fill="none" stroke="#ffffff" stroke-opacity=".7" stroke-width="4"/>
-      <g transform="translate(222 0)">
-        <polygon points="430,520 760,520 790,560 430,560" fill="#141a21" opacity=".1"/>
-        <rect x="420" y="470" width="300" height="70" rx="6" fill="url(#carb)"/>
-        <rect x="420" y="470" width="300" height="6" fill="#e4e9ef" opacity=".8"/>
-        <polygon points="720,470 808,488 820,512 720,540" fill="url(#carb)"/>
-        <polygon points="790,484 826,492 832,512 802,518" fill="url(#pcd)" stroke="#ffffff" stroke-width="1.2"/>
-        <rect x="470" y="485" width="160" height="10" rx="5" fill="#3b4652"/>
-      </g>
-      <circle cx="1050" cy="506" r="64" fill="url(#hot)"/>
-      <g id="sparks" stroke-linecap="round"></g>
-      <rect class="fade" width="1600" height="900" fill="url(#fade)"/>
-    </svg>
-  </div>
-  <div class="wrap"><div class="ht">
-    <h1>Precision diamond tooling, reconditioned in Bengaluru</h1>
-    <p class="lede">JSK Technologies retips and regrinds PCD cutting tools for machining shops, so a worn tool goes back on the spindle instead of into the scrap bin. Diamond grinding tools and semiconductor consumables follow on the same foundation.</p>
-    <div class="cta"><a class="btn pri" href="#contact">Discuss a tool requirement</a><a class="btn sec" href="#services">Our services</a></div>
-  </div></div>
-</section>
-<div class="status"><div class="wrap"><strong>Where we are today</strong><span>JSK is in its setup and validation stage, learning from tool users which jobs matter most before we open for orders.</span></div></div>
-<section class="band">
   <div class="wrap">
-    <div class="tiles">
-      <a class="tile" href="#services"><h3>PCD retipping and regrinding</h3><p>Worn or chipped PCD edges restored to drawing geometry, on your existing tool bodies.</p><span>Services</span></a>
-      <a class="tile" href="#process"><h3>Measured, every tool</h3><p>A fixed five-step route and an inspection report with each tool we return.</p><span>Process &amp; quality</span></a>
-      <a class="tile" href="#roadmap"><h3>From tools to semiconductor consumables</h3><p>A staged plan that adds diamond products only when the previous stage has paying customers.</p><span>Roadmap</span></a>
+    <span class="status-pill">Setup and validation &middot; Bengaluru</span>
+    <h1>Precision diamond tooling, <span class="accent">reconditioned in Bengaluru.</span></h1>
+    <p class="lead">JSK Technologies retips and regrinds PCD cutting tools for machining shops, so a worn tool goes back on the spindle instead of into the scrap bin. Diamond grinding tools and semiconductor consumables follow on the same foundation.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="/contact/?topic=pcd-regrinding">Discuss a tool requirement</a>
+      <a class="btn btn-ghost" href="/process-quality/">See how it works</a>
     </div>
   </div>
 </section>
-</div>
 
-<!-- SERVICES -->
-<div class="view" id="v-services">
-<section class="band">
+<section class="section">
   <div class="wrap">
-    <div class="head">
-      <h2>Services built around the life of a diamond tool</h2>
-      <p class="lede">Polycrystalline diamond (PCD) tools cut aluminium, composites, graphite and wood far longer than carbide, but they are expensive to replace. We focus on keeping them in service.</p>
-    </div>
-    <div class="svc">
-      <article class="card">
-        <svg viewBox="0 0 84 84"><rect width="84" height="84" rx="12" fill="#f2f4f7"/><path d="M14 52h38l10-10v-6H14z" fill="#5b6b7c"/><path d="M52 36l14 2 4 8-18 6z" fill="#9cc4ea"/><path d="M62 30l10-10M66 36l12-6M58 26l4-12" stroke="#ee6f16" stroke-width="3" stroke-linecap="round"/></svg>
-        <div><h3>PCD regrinding</h3><p>Resharpening worn PCD edges back to drawing geometry, so the same tool body runs again.</p><ul><li>Turning inserts, boring bars, end mills and form tools</li><li>Edge, clearance and chip-breaker geometry restored</li><li>Other makers' tools accepted</li></ul><span class="tag">Stage 1 · Core service</span></div>
-      </article>
-      <article class="card">
-        <svg viewBox="0 0 84 84"><rect width="84" height="84" rx="12" fill="#f2f4f7"/><path d="M12 50h40v12H12z" fill="#5b6b7c"/><path d="M52 50l10-6v18H52z" fill="#5b6b7c"/><path d="M54 30h18l-6 14h-12z" fill="#9cc4ea"/><path d="M50 44h22" stroke="#ee6f16" stroke-width="3"/><path d="M63 18v8" stroke="#ee6f16" stroke-width="3" stroke-linecap="round"/></svg>
-        <div><h3>PCD retipping</h3><p>When an edge is chipped or used up, a new PCD segment is brazed onto the existing carbide or steel body, then ground to size.</p><ul><li>Brazed tips on reusable bodies</li><li>Lower cost than a new tool, same geometry</li></ul><span class="tag">Stage 1 · Core service</span></div>
-      </article>
-      <article class="card">
-        <svg viewBox="0 0 84 84"><rect width="84" height="84" rx="12" fill="#f2f4f7"/><path d="M16 46h34l6-8h12v16H56l-6-8" fill="#5b6b7c"/><path d="M60 38h10v16H60z" fill="#9cc4ea"/><circle cx="26" cy="30" r="6" fill="none" stroke="#ee6f16" stroke-width="3"/><path d="M32 30h14" stroke="#ee6f16" stroke-width="3"/></svg>
-        <div><h3>Special PCD tools to drawing</h3><p>Custom tipped tools made to your component drawing, for operations where a catalogue tool does not fit.</p><ul><li>Form, step and combination tools</li><li>Designed with your process engineers</li></ul><span class="tag">Stage 1 · On enquiry</span></div>
-      </article>
-      <article class="card">
-        <svg viewBox="0 0 84 84"><rect width="84" height="84" rx="12" fill="#f2f4f7"/><circle cx="42" cy="42" r="26" fill="#5b6b7c"/><circle cx="42" cy="42" r="26" fill="none" stroke="#9cc4ea" stroke-width="5" stroke-dasharray="2 4"/><circle cx="42" cy="42" r="9" fill="#f2f4f7"/></svg>
-        <div><h3>Diamond grinding tools</h3><p>Resin and metal bond diamond wheels and points for precision grinding and polishing of hard materials.</p><ul><li>Planned as our second product line</li><li>Shaped by what our regrind customers need</li></ul><span class="tag later">Stage 2 · In development</span></div>
-      </article>
+    <span class="eyebrow">Our services</span>
+    <h2>Services built around the life of a diamond tool.</h2>
+    <p class="lead">Polycrystalline diamond (PCD) tools cut aluminium, composites, graphite and wood far longer than carbide, but they are expensive to replace. We focus on keeping them in service.</p>
+    <div class="grid three">
+      <a class="card link" href="/pcd-regrinding/"><p class="tag">Stage 1 &middot; Core service</p><h3>PCD regrinding</h3><p>Resharpening worn PCD edges back to drawing geometry, so the same tool body runs again.</p><span class="more">Regrinding &rarr;</span></a>
+      <a class="card link" href="/pcd-retipping/"><p class="tag">Stage 1 &middot; Core service</p><h3>PCD retipping</h3><p>When an edge is chipped or used up, a new PCD segment is brazed onto the existing carbide or steel body, then ground to size.</p><span class="more">Retipping &rarr;</span></a>
+      <a class="card link" href="/special-pcd-tools/"><p class="tag">Stage 1 &middot; On enquiry</p><h3>Special PCD tools to drawing</h3><p>Custom tipped tools made to your component drawing, for operations where a catalogue tool does not fit.</p><span class="more">Special tools &rarr;</span></a>
     </div>
   </div>
 </section>
-<section class="band pale">
-  <div class="wrap life">
-    <div>
-      <h2>One tool body, several working lives</h2>
-      <p class="lede" style="margin-top:18px">A PCD tool can usually be reground a number of times and then retipped before the body itself is retired. Each cycle costs a fraction of a new tool.</p>
-      <div class="cyc" aria-label="Illustrative tool life cycle">
-        <div class="row"><span>New tool</span><div class="b b1" style="width:100%">Full purchase price</div></div>
-        <div class="row"><span>Regrind</span><div class="b b3" style="width:34%">Resharpen</div></div>
-        <div class="row"><span>Regrind</span><div class="b b3" style="width:34%">Resharpen</div></div>
-        <div class="row"><span>Retip</span><div class="b b2" style="width:58%">New PCD segment</div></div>
-        <div class="row"><span>Regrind</span><div class="b b3" style="width:34%">Resharpen</div></div>
-      </div>
-      <p class="note">Illustrative only. Bar lengths show the idea, not quoted prices; the number of cycles depends on tool design and wear.</p>
-    </div>
-    <div class="pts">
-      <div><h3>Lower cost per component</h3><p>Reconditioning spreads the price of the PCD across many more parts machined.</p></div>
-      <div><h3>Shorter wait than a new tool</h3><p>A local service avoids the long lead times of imported replacements.</p></div>
-      <div><h3>Less scrap carbide and diamond</h3><p>Reusing tool bodies keeps tungsten carbide and synthetic diamond in use for longer.</p></div>
-    </div>
-  </div>
-</section>
-</div>
 
-<!-- PROCESS -->
-<div class="view" id="v-process">
-<section class="band">
+<section class="section soft">
   <div class="wrap">
-    <div class="head">
-      <h2>How a tool moves through our shop</h2>
-      <p class="lede">Every tool follows the same route, so you know its condition when it arrives and its measured geometry when it leaves.</p>
+    <span class="eyebrow">One tool body, several working lives</span>
+    <h2>Lower cost per component, shorter wait than a new tool.</h2>
+    <div class="grid three">
+      <div class="card"><h3>Lower cost per component</h3><p>Reconditioning spreads the price of the PCD across many more parts machined.</p></div>
+      <div class="card"><h3>Shorter wait than a new tool</h3><p>A local service avoids the long lead times of imported replacements.</p></div>
+      <div class="card"><h3>Less scrap carbide and diamond</h3><p>Reusing tool bodies keeps tungsten carbide and synthetic diamond in use for longer.</p></div>
     </div>
-    <div class="route">
-      <div class="stn"><div class="dot">1</div><div><h3>Receive</h3><p>Tool logged, tagged and photographed on arrival.</p></div></div>
-      <div class="stn"><div class="dot">2</div><div><h3>Inspect</h3><p>Wear and damage measured; regrind or retip decided with you.</p></div></div>
-      <div class="stn"><div class="dot">3</div><div><h3>Recondition</h3><p>Edge reground, or new PCD brazed and ground to size.</p></div></div>
-      <div class="stn"><div class="dot">4</div><div><h3>Measure</h3><p>Geometry checked against the drawing before release.</p></div></div>
-      <div class="stn"><div class="dot">5</div><div><h3>Return</h3><p>Packed safely, with an inspection report for your records.</p></div></div>
-    </div>
+    <p><a class="btn btn-outline" href="/process-quality/">Process &amp; sample report</a></p>
   </div>
 </section>
-<section class="band pale">
-  <div class="wrap qa">
-    <div>
-      <h2>Quality you can check, tool by tool</h2>
-      <p class="lede" style="margin-top:18px">Each tool we return will carry its own record of what was done and what we measured.</p>
-      <div class="list">
-        <div><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6" fill="none" stroke="#ee6f16" stroke-width="3"/></svg><p>Measured before and after work, against your drawing or a reference tool.</p></div>
-        <div><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6" fill="none" stroke="#ee6f16" stroke-width="3"/></svg><p>A tracking number for each tool, so you can see how many cycles it has had.</p></div>
-        <div><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6" fill="none" stroke="#ee6f16" stroke-width="3"/></svg><p>A clear recommendation when a tool should be retired instead of reworked.</p></div>
-      </div>
-    </div>
-    <div class="sheet" role="img" aria-label="Example inspection report">
-      <h3>Tool inspection report <span>Example format</span></h3>
-      <table>
-        <thead><tr><th>Check</th><th>Drawing</th><th>Measured</th><th>Result</th></tr></thead>
-        <tbody>
-          <tr><td>Rake angle</td><td class="n">0°</td><td class="n">0.1°</td><td class="ok">Pass</td></tr>
-          <tr><td>Clearance angle</td><td class="n">7°</td><td class="n">7.0°</td><td class="ok">Pass</td></tr>
-          <tr><td>Corner radius</td><td class="n">0.40 mm</td><td class="n">0.40 mm</td><td class="ok">Pass</td></tr>
-          <tr><td>Edge chipping</td><td class="n">≤ 10 µm</td><td class="n">6 µm</td><td class="ok">Pass</td></tr>
-          <tr><td>Regrind cycle</td><td class="n">–</td><td class="n">2 of est. 4</td><td>Note</td></tr>
-        </tbody>
-      </table>
-      <p class="foot">Sample values to show the report layout. Not a real measurement.</p>
-    </div>
-  </div>
-</section>
-</div>
 
-<!-- INDUSTRIES -->
-<div class="view" id="v-industries">
-<section class="band">
+<section class="section">
   <div class="wrap">
-    <div class="head">
-      <h2>Where PCD tools do the heavy lifting</h2>
-      <p class="lede">Our first customers will be machining shops around Bengaluru that cut non-ferrous and abrasive materials at volume.</p>
-    </div>
-    <div class="grid3">
-      <div><h3>Automotive components</h3><p>Aluminium housings, pistons, cylinder heads and wheels.</p><em>Turning, boring and milling tools</em></div>
-      <div><h3>Aerospace and composites</h3><p>Carbon fibre and glass fibre laminates, aluminium structures.</p><em>Routers, drills and trimming tools</em></div>
-      <div><h3>Electrical and electronics</h3><p>Aluminium enclosures, heat sinks and copper alloy parts.</p><em>End mills and form tools</em></div>
-      <div><h3>Wood and panel processing</h3><p>MDF, particle board and laminated panels.</p><em>Saw blades, cutters and profile tools</em></div>
-      <div><h3>Graphite and ceramics</h3><p>Electrodes, green ceramics and abrasive blanks.</p><em>Milling and grooving tools</em></div>
-      <div><h3>General precision machining</h3><p>Job shops running high-mix, non-ferrous work.</p><em>Special tools to drawing</em></div>
+    <span class="eyebrow">Two divisions, one skill</span>
+    <h2>Controlling diamond and abrasive processes to micron-level tolerances.</h2>
+    <p class="lead">Both of our businesses rest on the same capability: working with diamond, holding tight tolerances, and proving the result with measurement.</p>
+    <div class="grid two">
+      <a class="card link division" href="/pcd-regrinding/">
+        <p class="tag">PCD tooling services &middot; Bengaluru &middot; setup and validation</p>
+        <h3>Regrinding, retipping and special PCD tools</h3>
+        <p>Worn or chipped PCD edges restored to drawing geometry on your existing tool bodies, with an inspection report for every tool.</p>
+        <span class="more">Explore PCD services &rarr;</span>
+      </a>
+      <a class="card link division silicon" href="/wafer-slicing/">
+        <p class="tag">Silicon wafer slicing &middot; Gujarat &middot; in development</p>
+        <h3>Independent wire-saw slicing for 150 mm and 200 mm wafers</h3>
+        <p>A planned slicing service for semiconductor-grade silicon, aimed at power-device, MEMS and research customers. Not taking production orders yet.</p>
+        <span class="more">Read the plan &rarr;</span>
+      </a>
     </div>
   </div>
 </section>
-</div>
 
-<!-- ROADMAP -->
-<div class="view" id="v-roadmap">
-<section class="band">
-  <div class="wrap rm">
-    <div class="wafer" aria-hidden="true">
-      <svg viewBox="0 0 400 400">
-        <defs>
-          <radialGradient id="wf" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#ffffff"/><stop offset=".35" stop-color="#dfe6ee"/><stop offset=".7" stop-color="#b7c3d1"/><stop offset="1" stop-color="#8e9cad"/></radialGradient>
-          <linearGradient id="sheen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd2ad" stop-opacity=".55"/><stop offset=".5" stop-color="#bfe0ff" stop-opacity=".25"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></linearGradient>
-          <clipPath id="wc"><circle cx="200" cy="200" r="170"/></clipPath>
-        </defs>
-        <ellipse cx="206" cy="384" rx="150" ry="10" fill="#141a21" opacity=".1"/>
-        <circle cx="200" cy="200" r="178" fill="url(#wf)"/>
-        <g clip-path="url(#wc)"><g id="dies"></g></g>
-        <circle cx="200" cy="200" r="178" fill="url(#sheen)"/>
-        <circle cx="200" cy="200" r="178" fill="none" stroke="#7d8b9b" stroke-width="2"/>
-        <rect x="190" y="19" width="20" height="9" rx="2" fill="#fff"/>
-      </svg>
-    </div>
+<section class="section soft">
+  <div class="wrap split">
     <div>
-      <h2>A staged path from tool services to semiconductor consumables</h2>
-      <p class="lede" style="margin-top:16px;margin-bottom:28px">We grow one proven step at a time. Each stage starts only when the one before it has paying customers.</p>
-      <div class="road">
-        <div class="st now"><small>Stage 1 · Now building</small><div><h3>Industrial tool services</h3><p>PCD retipping, regrinding and special tools for machining shops.</p></div></div>
-        <div class="st"><small>Stage 2 · Next</small><div><h3>Industrial tool manufacturing</h3><p>Our own PCD tools and diamond grinding and polishing products.</p></div></div>
-        <div class="st"><small>Stage 3 · Planned</small><div><h3>Semiconductor consumables</h3><p>Diamond-based consumables for wafer processing, such as pad conditioners and blades.</p></div></div>
-        <div class="st"><small>Stage 4 · Long term</small><div><h3>Advanced materials</h3><p>CVD diamond heat spreaders and advanced packaging materials.</p></div></div>
-      </div>
+      <span class="eyebrow">Tell us about the tools you run</span>
+      <h2>Which tools wear fastest in your shop?</h2>
+      <p>If your shop uses PCD or diamond tools, we would like to hear which ones wear fastest and how you handle them today. Tool suppliers, partners and engineers who want to build with us are welcome too.</p>
+      <p><a class="btn btn-primary" href="/contact/?topic=pcd-regrinding">Discuss a tool requirement</a></p>
+    </div>
+    <div class="note">
+      <p><strong>Where we are today.</strong> JSK is in its setup and validation stage, learning from tool users which jobs matter most before we open for orders.</p>
     </div>
   </div>
 </section>
-</div>
 
-<!-- CONTACT -->
-<div class="view" id="v-contact">
-<section class="band">
-  <div class="wrap cgrid">
-    <div>
-      <h2>Tell us about the tools you run</h2>
-      <p class="lede" style="margin-top:18px">If your shop uses PCD or diamond tools, we would like to hear which ones wear fastest and how you handle them today. Tool suppliers, partners and engineers who want to build with us are welcome too.</p>
-      <div class="info">
-        <div><b>Email</b><span>info@jskt.in</span></div>
-        <div><b>Location</b><span>Bengaluru, Karnataka, India</span></div>
-        <div><b>Website</b><span>jskt.in</span></div>
-      </div>
-    </div>
-    <form id="cf" name="jsk-contact" method="POST">
-      <label>Full name<input id="cf-name" name="name" required autocomplete="name"></label>
-      <label>Email<input id="cf-email" name="email" type="email" required autocomplete="email"></label>
-      <label>Company<input id="cf-org" name="organisation" autocomplete="organization"></label>
-      <label>I am a<select id="cf-type" name="type" required>
-        <option value="">Select one</option><option>Machining shop / tool user</option><option>Tool or material supplier</option><option>Engineer interested in joining</option><option>Investor</option><option>Other</option>
-      </select></label>
-      <label class="full">Message<textarea id="cf-msg" name="message" required placeholder="Tool types, materials you cut, approximate monthly quantity"></textarea></label>
-      <div class="full"><button class="btn pri" id="cf-send" type="submit">Send message</button></div>
-      <p id="msg" role="status"></p>
-    </form>
-  </div>
-</section>
-</div>
 </main>
-
-<footer>
+<footer class="site-footer">
   <div class="wrap">
-    <b>JSK Technologies</b>
-    <span>Precision diamond tooling and reconditioning · Bengaluru</span>
-    <span>© 2026 JSK Technologies</span>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img src="/assets/img/logo-on-dark.svg" alt="JSK Technologies" width="97" height="40">
+        <p>Precision diamond tooling in Bengaluru. Silicon wafer slicing in development.</p>
+      </div>
+      <div>
+        <h2>PCD tooling</h2>
+        <ul>
+          <li><a href="/pcd-regrinding/">PCD regrinding</a></li>
+          <li><a href="/pcd-retipping/">PCD retipping</a></li>
+          <li><a href="/special-pcd-tools/">Special PCD tools</a></li>
+          <li><a href="/industries/">Industries</a></li>
+          <li><a href="/process-quality/">Process &amp; quality</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Company</h2>
+        <ul>
+          <li><a href="/wafer-slicing/">Wafer slicing</a></li>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/contact/">Contact</a></li>
+          <li><a href="/privacy/">Privacy policy</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Contact</h2>
+        <ul>
+          <li><a href="mailto:info@jskt.in">info@jskt.in</a></li><li><a href="https://www.linkedin.com/company/jskt/" rel="noopener">LinkedIn</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="legal">
+      <span>&copy; 2026 JSK Technologies Pvt Ltd &middot; Address: Bengaluru, Karnataka</span>
+      
+    </div>
   </div>
 </footer>
+<script src="/assets/site.js?v=638a7eb6" defer></script>
 
-<script>
-{
-  const NS='http://www.w3.org/2000/svg';
-  const mk=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e};
-  const sp=document.getElementById('spokes');
-  for(let i=0;i<12;i++){const a=i*Math.PI/6;sp.appendChild(mk('line',{x1:1105+Math.cos(a)*96,y1:470+Math.sin(a)*96,x2:1105+Math.cos(a)*196,y2:470+Math.sin(a)*196}))}
-  const sk=document.getElementById('sparks');let s=7;const r=()=>(s=s*16807%2147483647)/2147483647;
-  for(let i=0;i<46;i++){const ang=Math.PI*(0.3+r()*0.42),len=30+r()*150,d=10+r()*24,x1=1050+Math.cos(ang)*d,y1=506+Math.sin(ang)*d;const l=mk('line',{x1,y1,x2:x1+Math.cos(ang)*len,y2:y1+Math.sin(ang)*len,stroke:r()>.5?'#ee6f16':'#ffb066','stroke-width':(1+r()*2.2).toFixed(1),opacity:(.45+r()*.55).toFixed(2),class:'spark'});l.style.animationDelay=(r()*1.4).toFixed(2)+'s';sk.appendChild(l)}
-  const dies=document.getElementById('dies');const size=26,gap=3;
-  for(let y=22;y<378;y+=size+gap)for(let x=22;x<378;x+=size+gap){const cx=x+size/2-200,cy=y+size/2-200;if(Math.hypot(cx,cy)>172)continue;dies.appendChild(mk('rect',{x,y,width:size,height:size,rx:2,fill:'#9aa8b8','fill-opacity':(.18+r()*.22).toFixed(2),stroke:'#6c7a8b','stroke-opacity':'.35'}))}
-  const views=['home','services','process','industries','roadmap','contact'];
-  const show=()=>{const h=location.hash.slice(1);const v=views.includes(h)?h:'home';
-    views.forEach(n=>document.getElementById('v-'+n).classList.toggle('on',n===v));
-    document.querySelectorAll('.tabs a').forEach(a=>a.getAttribute('href')==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
-    window.scrollTo(0,0)};
-  addEventListener('hashchange',show);show();
-  const f=document.getElementById('cf'),m=document.getElementById('msg'),b=document.getElementById('cf-send');
-  const live=/(^|\.)jskt\.in$|pages\.dev$/.test(location.hostname);
-  const KEY='fb6b6271-f367-42c6-bca5-2fcbd71057b3';
-  const mailto=d=>'mailto:info@jskt.in?subject='+encodeURIComponent('Enquiry from '+d.get('name'))+'&body='+encodeURIComponent(`Name: ${d.get('name')}\nEmail: ${d.get('email')}\nCompany: ${d.get('organisation')}\nI am a: ${d.get('type')}\n\n${d.get('message')}`);
-  f.addEventListener('submit',e=>{
-    e.preventDefault();
-    if(!live){m.textContent='This is a preview, so the message was not sent. On the live site it goes straight to info@jskt.in.';return}
-    const d=new FormData(f);
-    const payload={access_key:KEY,subject:'Website enquiry from '+d.get('name'),from_name:'jskt.in website',name:d.get('name'),email:d.get('email'),company:d.get('organisation'),type:d.get('type'),message:d.get('message')};
-    b.disabled=true;b.textContent='Sending…';m.textContent='';
-    fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(payload)})
-      .then(x=>x.json())
-      .then(j=>{if(!j.success)throw 0;f.reset();m.textContent='Thank you. Your message has been sent and we will reply within two working days.'})
-      .catch(()=>{m.innerHTML='';const a=document.createElement('a');a.href=mailto(d);a.textContent='email it to info@jskt.in instead';m.append('We could not send your message. Please ',a,'.')})
-      .finally(()=>{b.disabled=false;b.textContent='Send message'});
-  });
-}
-</script>
 </body>
 </html>

@@ -1,0 +1,6 @@
+{
+  // Static assets only. The site lives at the repo root; .assetsignore keeps source and tools out of the deploy.
+  "name": "jsk-website",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": ".", "not_found_handling": "404-page", "html_handling": "auto-trailing-slash" }
+}

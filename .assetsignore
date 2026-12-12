@@ -1,0 +1,8 @@
+src
+tools
+build.py
+README.md
+wrangler.jsonc
+redirect-old-pages-site
+.git
+.assetsignore
